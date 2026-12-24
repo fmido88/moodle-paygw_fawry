@@ -16,6 +16,7 @@
 
 namespace paygw_fawry;
 
+use core\lock\lock_config;
 use core_payment\local\entities\payable;
 use core_payment\helper;
 
@@ -343,18 +344,31 @@ class order {
     /**
      * Save the payment and process the order
      * This will automatically update the record.
+     * An order is delivered once, even if the confirmation of the payment is received many times.
+     * @param bool $checkrecord not used, the record is always loaded again.
      */
     public function payment_complete($checkrecord = false) {
-
-        if ($this->status == 'success' && !empty($this->paymentid)) {
-            return;
+        $lock = lock_config::get_lock_factory('paygw_fawry')->get_lock('order_' . $this->id, 30);
+        if (!$lock) {
+            throw new \moodle_exception('locktimeout');
         }
 
-        if ($checkrecord) {
-            // Update any change in the status.
+        try {
+            // Another request may have completed the order. The payment id is saved only when the order is paid.
             $this->load_record_data();
-        }
 
+            if (empty($this->paymentid)) {
+                $this->save_and_deliver();
+            }
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /**
+     * Save the payment and deliver the order. Must be called from payment_complete() only, which holds the lock.
+     */
+    private function save_and_deliver() {
         $paymentid = helper::save_payment($this->get_account_id(),
                                 $this->component,
                                 $this->paymentarea,
