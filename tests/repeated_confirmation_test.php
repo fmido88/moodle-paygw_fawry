@@ -181,4 +181,29 @@ final class repeated_confirmation_test extends \advanced_testcase {
         (new order($orderid))->payment_complete();
         $this->assertEquals(0, $DB->count_records('user_enrolments'));
     }
+
+    /**
+     * The pending orders task delivers a paid order without asking Fawry.
+     */
+    public function test_task_delivers(): void {
+        global $DB;
+        $orderid = $this->create_order();
+        $this->preventResetByRollback();
+
+        $order = new order($orderid);
+        $instance = $DB->get_record('enrol', ['id' => $order->get_itemid()], '*', MUST_EXIST);
+        $DB->delete_records('enrol', ['id' => $instance->id]);
+        try {
+            $order->payment_complete();
+            $this->fail('The delivery should fail.');
+        } catch (\dml_missing_record_exception $e) {
+            $DB->import_record('enrol', $instance);
+        }
+
+        $this->expectOutputRegex('/Delivered paid order ID ' . $orderid . '/');
+        (new task\check_pending())->execute();
+
+        $this->assertEquals('success', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        $this->assertEquals(1, $DB->count_records('user_enrolments', ['enrolid' => $instance->id]));
+    }
 }
