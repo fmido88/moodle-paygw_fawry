@@ -36,6 +36,15 @@ class security {
     public function __construct($order) {
         $this->order = $order;
     }
+
+    /**
+     * Format an amount for a signature: two decimals with a dot, in any language.
+     * @param float|string $amount
+     * @return string
+     */
+    public static function format_amount($amount): string {
+        return number_format((float)$amount, 2, '.', '');
+    }
     /**
      * Create a signature to be sent with the request.
      * @param string $paymentmethod
@@ -47,7 +56,7 @@ class security {
         $string .= $this->order->get_id();
         $string .= $this->order->get_userid();
         $string .= $paymentmethod;
-        $string .= format_float($this->order->get_cost(), 2);
+        $string .= self::format_amount($this->order->get_cost());
         $string .= $config->hashcode;
         return hash('sha256' , $string);
     }
@@ -74,11 +83,11 @@ class security {
         foreach ($strings as $key => $string) {
             if (stripos('amount', $key) !== false
                || stripos('fees', $key) !== false) {
-                $string = format_float($string, 2);
+                $string = self::format_amount($string);
             }
             $str .= $string;
         }
-        return $this->verify_signature_string($signature, $string);
+        return $this->verify_signature_string($signature, $str);
     }
     /**
      * Verify signature from concatenated strings
@@ -89,6 +98,6 @@ class security {
     public function verify_signature_string($signature, $str) {
         $config = $this->order->get_gateway_config();
         $string = $str . $config->hashcode;
-        return $signature === hash('sha256' , $string);
+        return hash_equals(hash('sha256' , $string), (string)$signature);
     }
 }

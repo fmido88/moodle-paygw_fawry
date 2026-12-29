@@ -74,7 +74,7 @@ class provider implements \core_privacy\local\metadata\provider, paygw_provider 
         $record = $DB->get_record('paygw_fawry_orders', $conditions);
 
         $data = (object) [
-            'reference' => $record->reference,
+            'reference' => $record->reference ?? null,
         ];
         writer::with_context($context)->export_data(
             $subcontext,

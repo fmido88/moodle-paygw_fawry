@@ -64,12 +64,11 @@ class requester {
 
         $method = strtolower($method);
 
-        $curl = curl_init();
         $curl = new \curl;
         $curl->setopt([
             'RETURNTRANSFER' => true,
             'MAXREDIRS'      => 10,
-            'TIMEOUT'        => 0,
+            'TIMEOUT'        => 30,
             'FOLLOWLOCATION' => true,
             'failonerror'    => false,
             'useragent'      => core_useragent::get_user_agent_string(),

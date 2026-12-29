@@ -82,4 +82,103 @@ final class repeated_confirmation_test extends \advanced_testcase {
         (new order($orderid))->payment_complete();
         $this->assertEquals(1, $DB->count_records('payments', ['gateway' => 'fawry']));
     }
+
+    /**
+     * The saved amount is the price, unless Fawry reports less.
+     */
+    public function test_saved_amount(): void {
+        global $DB;
+        foreach ([[null, 100], [0, 100], [100, 100], [120, 100], [60, 60]] as [$reported, $expected]) {
+            $orderid = $this->create_order();
+            (new order($orderid))->payment_complete(false, $reported);
+            $paymentid = $DB->get_field('paygw_fawry_orders', 'paymentid', ['id' => $orderid]);
+            $this->assertEquals($expected, $DB->get_field('payments', 'amount', ['id' => $paymentid]));
+            if ($reported == 60) {
+                $this->assertDebuggingCalled();
+            }
+        }
+    }
+
+    /**
+     * A late message about the unpaid order does not replace the status of a paid one.
+     */
+    public function test_late_status(): void {
+        global $DB;
+        $orderid = $this->create_order();
+        (new order($orderid))->payment_complete();
+
+        foreach (['NEW', 'unpaid', 'pending', 'EXPIRED', 'failed'] as $status) {
+            (new order($orderid))->update_status($status);
+            $this->assertEquals('success', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        }
+
+        (new order($orderid))->update_status('REFUNDED');
+        $this->assertEquals('refunded', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+
+        // A paid order left with an unpaid status is repaired by the next confirmation.
+        $DB->set_field('paygw_fawry_orders', 'status', 'pending', ['id' => $orderid]);
+        (new order($orderid))->payment_complete();
+        $this->assertEquals('success', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+    }
+
+    /**
+     * Amounts in signatures always have two decimals and a dot.
+     */
+    public function test_format_amount(): void {
+        $this->assertSame('1234.50', security::format_amount('1234.5'));
+        $this->assertSame('100.00', security::format_amount(100));
+    }
+
+    /**
+     * A failed delivery keeps the payment, and is done once by a later confirmation.
+     */
+    public function test_failed_delivery_retried(): void {
+        global $DB;
+        $orderid = $this->create_order();
+        $this->preventResetByRollback();
+
+        // Load the order, then remove the enrolment method so that the delivery fails.
+        $order = new order($orderid);
+        $instance = $DB->get_record('enrol', ['id' => $order->get_itemid()], '*', MUST_EXIST);
+        $DB->delete_records('enrol', ['id' => $instance->id]);
+
+        for ($i = 0; $i < 2; $i++) {
+            try {
+                $order->payment_complete();
+                $this->fail('The delivery should fail.');
+            } catch (\dml_missing_record_exception $e) {
+                $this->assertFalse($DB->is_transaction_started());
+            }
+        }
+        $this->assertEquals(1, $DB->count_records('payments', ['gateway' => 'fawry']));
+        $this->assertEquals('undelivered', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        $this->assertEquals(0, $DB->count_records('user_enrolments', ['enrolid' => $instance->id]));
+
+        // Late messages do not hide that the order waits for delivery.
+        foreach (['pending', 'delivered', 'paid', 'expired'] as $status) {
+            $order->update_status($status);
+            $this->assertEquals('undelivered', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        }
+
+        $DB->import_record('enrol', $instance);
+        (new order($orderid))->payment_complete();
+        (new order($orderid))->payment_complete();
+
+        $this->assertEquals(1, $DB->count_records('payments', ['gateway' => 'fawry']));
+        $this->assertEquals('success', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        $this->assertEquals(1, $DB->count_records('user_enrolments', ['enrolid' => $instance->id]));
+    }
+
+    /**
+     * A delivered order is not delivered again, even if the enrolment was removed since.
+     */
+    public function test_delivered_not_repeated(): void {
+        global $DB;
+        $orderid = $this->create_order();
+        (new order($orderid))->payment_complete();
+        $DB->delete_records('user_enrolments');
+
+        (new order($orderid))->payment_complete();
+        $this->assertEquals(0, $DB->count_records('user_enrolments'));
+    }
 }

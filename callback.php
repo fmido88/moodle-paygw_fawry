@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $strings = [
         'fawryRefNumber'  => clean_param($refnumber, PARAM_TEXT),
         'merchantRefNum'  => clean_param($orderid, PARAM_TEXT),
-        'paymentAmount'   => $payamount ? format_float($payamount, 2) : '',
-        'orderAmount'     => $orderamount ? format_float($orderamount, 2) : '',
+        'paymentAmount'   => $payamount ? security::format_amount($payamount) : '',
+        'orderAmount'     => $orderamount ? security::format_amount($orderamount) : '',
         'orderStatus'     => clean_param($status, PARAM_TEXT),
         'paymentMethod'   => clean_param($method, PARAM_TEXT),
         'referenceNumber' => clean_param($payrefnum, PARAM_TEXT),
@@ -99,7 +99,7 @@ if ($status == 'paid') {
     // for ($i = 5; $i > 0; $i--) {
         // $response = $reference->request_status();
         // if (strtolower($response['status']) == 'paid') {
-            $order->payment_complete();
+            $order->payment_complete(false, $orderamount ?: $payamount);
             die ("Order completed");
         // }
     // }

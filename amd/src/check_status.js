@@ -197,7 +197,7 @@ export const init = (orderid = null, url = null) => {
     }
 
     if (orderid) {
-        registerNormalCheckButton();
+        registerNormalCheckButton(orderid);
     } else {
         registerInstanceCheckButton();
     }

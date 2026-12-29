@@ -251,7 +251,7 @@ class reference extends requester {
 
                 $status = core_text::strtolower($status);
                 if ($status == 'paid') {
-                    $this->order->payment_complete();
+                    $this->order->payment_complete(false, $response->orderAmount ?? $response->paymentAmount ?? null);
                 } else if ($status != $this->order->get_status()) {
                     $this->order->update_status($status);
                 }

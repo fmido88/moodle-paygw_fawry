@@ -101,6 +101,18 @@ class order {
      * The database table name
      */
     public const TABLENAME = 'paygw_fawry_orders';
+    /**
+     * Statuses of an order that has not been paid.
+     */
+    private const UNPAID_STATUSES = ['new', 'unpaid', 'pending', 'expired', 'failed'];
+    /**
+     * The payment is saved but the order is not delivered yet.
+     */
+    public const STATUS_UNDELIVERED = 'undelivered';
+    /**
+     * The only statuses that can replace STATUS_UNDELIVERED.
+     */
+    private const AFTER_UNDELIVERED = ['success', 'refunded', 'partial_refunded', 'canceled'];
 
     /**
      * Create a class to manage an order locally
@@ -195,7 +207,17 @@ class order {
      * @param bool $updaterecord
      */
     public function update_status($status, $updaterecord = true) {
-        $this->status = \core_text::strtolower($status);
+        global $DB;
+        $status = \core_text::strtolower($status);
+        // A late message about the unpaid order must not replace the status of a paid one.
+        $current = $DB->get_record(self::TABLENAME, ['id' => $this->id], 'status, paymentid', MUST_EXIST);
+        if (!empty($current->paymentid) && in_array($status, self::UNPAID_STATUSES)) {
+            return;
+        }
+        if ($current->status === self::STATUS_UNDELIVERED && !in_array($status, self::AFTER_UNDELIVERED)) {
+            return;
+        }
+        $this->status = $status;
         if ($updaterecord) {
             $this->update_record();
         }
@@ -345,9 +367,11 @@ class order {
      * Save the payment and process the order
      * This will automatically update the record.
      * An order is delivered once, even if the confirmation of the payment is received many times.
+     * If the delivery fails, the payment stays saved and the next confirmation delivers the order.
      * @param bool $checkrecord not used, the record is always loaded again.
+     * @param float|null $reported the order amount reported by Fawry, if any.
      */
-    public function payment_complete($checkrecord = false) {
+    public function payment_complete($checkrecord = false, $reported = null) {
         $lock = lock_config::get_lock_factory('paygw_fawry')->get_lock('order_' . $this->id, 30);
         if (!$lock) {
             throw new \moodle_exception('locktimeout');
@@ -358,7 +382,12 @@ class order {
             $this->load_record_data();
 
             if (empty($this->paymentid)) {
-                $this->save_and_deliver();
+                $this->save_payment($reported);
+                $this->deliver();
+            } else if ($this->status === self::STATUS_UNDELIVERED) {
+                $this->deliver();
+            } else if (in_array($this->status, self::UNPAID_STATUSES)) {
+                $this->update_status('success');
             }
         } finally {
             $lock->release();
@@ -366,26 +395,53 @@ class order {
     }
 
     /**
-     * Save the payment and deliver the order. Must be called from payment_complete() only, which holds the lock.
+     * Save the payment. Must be called from payment_complete() only, which holds the lock.
+     * @param float|null $reported the order amount reported by Fawry, if any.
      */
-    private function save_and_deliver() {
+    private function save_payment($reported = null) {
+        global $DB;
+
+        // Save less than the price only if Fawry reports less, so the component can notice it.
+        $amount = $this->rawcost;
+        if ((float)$reported > 0 && (float)$reported < $this->cost - 0.005) {
+            $amount = min((float)$reported, $amount);
+            debugging("Fawry order {$this->id}: reported amount {$reported} is less than {$this->cost}", DEBUG_DEVELOPER);
+        }
+
+        $transaction = $DB->start_delegated_transaction();
         $paymentid = helper::save_payment($this->get_account_id(),
                                 $this->component,
                                 $this->paymentarea,
                                 $this->itemid,
                                 $this->userid,
-                                $this->rawcost,
+                                $amount,
                                 $this->currency,
                                 'fawry');
 
-        $this->update_status('success', false);
+        $this->update_status(self::STATUS_UNDELIVERED, false);
         $this->set_paymentid($paymentid);
+        $transaction->allow_commit();
+    }
 
-        helper::deliver_order($this->component,
-                              $this->paymentarea,
-                              $this->itemid,
-                              $paymentid,
-                              $this->userid);
+    /**
+     * Deliver a paid order. Must be called from payment_complete() only, which holds the lock.
+     * The delivery and the success status are saved together or not at all.
+     */
+    private function deliver() {
+        global $DB;
+        $transaction = $DB->start_delegated_transaction();
+        try {
+            helper::deliver_order($this->component,
+                                  $this->paymentarea,
+                                  $this->itemid,
+                                  $this->paymentid,
+                                  $this->userid);
+            $this->update_status('success');
+            $transaction->allow_commit();
+        } catch (\Throwable $e) {
+            $this->status = self::STATUS_UNDELIVERED;
+            $transaction->rollback($e);
+        }
 
         // Notify user.
         \core\notification::success(get_string('payment_successful', 'paygw_fawry'));
@@ -428,10 +484,11 @@ class order {
             'status'       => 'new',
             'status2'      => 'unpaid',
             'status3'      => 'pending',
+            'status4'      => self::STATUS_UNDELIVERED,
             'timetocheck'  => time() - DAYSECS,
         ];
         $select = "itemid = :itemid AND component = :component AND paymentarea = :paymentarea";
-        $select .= " AND userid = :userid AND (status = :status OR status = :status2 OR status = :status3) AND timecreated >= :timetocheck";
+        $select .= " AND userid = :userid AND (status = :status OR status = :status2 OR status = :status3 OR status = :status4) AND timecreated >= :timetocheck";
         $records = $DB->get_records_select(self::TABLENAME, $select, $data, 'timecreated DESC', 'id', 0, 1);
         if (!empty($records)) {
             return new order(reset($records)->id);
@@ -439,7 +496,7 @@ class order {
 
         // Create a new one.
         unset($data['timetocheck']);
-        unset($data['status2'], $status['status3']);
+        unset($data['status2'], $data['status3'], $data['status4']);
 
         $data['timecreated'] = $data['timemodified'] = time();
         $orderid = $DB->insert_record(self::TABLENAME, (object)$data);

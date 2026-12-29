@@ -42,7 +42,7 @@ class check_pending extends \core\task\scheduled_task {
         global $DB;
         mtrace('Fawry check pending orders task started...');
 
-        $orders = order::get_orders(time() - 10 * DAYSECS, 0, ['pending', 'unpaid']);
+        $orders = order::get_orders(time() - 10 * DAYSECS, 0, ['pending', 'unpaid', order::STATUS_UNDELIVERED]);
         // Todo: remove glitched orders fix later.
         // [$in, $params] = $DB->get_in_or_equal(['paid', 'completed', 'success', 'new'], SQL_PARAMS_NAMED);
         // $glitched = $DB->get_records_select('paygw_fawry_orders', "status $in AND reference IS NULL", $params, '', 'id');
@@ -68,6 +68,13 @@ class check_pending extends \core\task\scheduled_task {
             $id = $order->get_id();
 
             try {
+                // Already paid: no need to ask Fawry, only deliver.
+                if ($order->get_status() === order::STATUS_UNDELIVERED) {
+                    $order->payment_complete();
+                    mtrace("Delivered paid order ID {$id}.");
+                    continue;
+                }
+
                 $reference = new \paygw_fawry\reference($order);
                 $response = (object)$reference->request_status();
             } catch (\Throwable $e) {
@@ -76,7 +83,7 @@ class check_pending extends \core\task\scheduled_task {
             }
 
             if (($response->status ?? '') == 'error') {
-                mtrace("Error checking order ID {$id}: " . ($response->message ?? 'Unknown error'));
+                mtrace("Error checking order ID {$id}: " . ($response->msg ?? 'Unknown error'));
                 continue;
             }
 

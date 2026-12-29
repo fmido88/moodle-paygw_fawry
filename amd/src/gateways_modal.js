@@ -27,6 +27,6 @@ export const process = (component, paymentArea, itemId, description) => {
                 'component=' + component +
                 '&paymentarea=' + paymentArea +
                 '&itemid=' + itemId +
-                '&description=' + description;
+                '&description=' + encodeURIComponent(description);
         });
 };

@@ -31,6 +31,9 @@ $description = optional_param('description', '', PARAM_TEXT);
 
 if (!empty($orderid)) {
     $order = new paygw_fawry\order($orderid);
+    if ($order->get_userid() != $USER->id) {
+        throw new moodle_exception('invaliduserid');
+    }
     if ($order->get_status() == 'success') {
         $url = $order->get_redirect_url();
         redirect($url, get_string('payment_completed', 'paygw_fawry'), null, 'success');
