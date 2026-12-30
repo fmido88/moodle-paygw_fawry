@@ -81,10 +81,6 @@ class order {
      */
     protected $reference;
     /**
-     * @var int
-     */
-    protected $timecreated;
-    /**
      * @var payable
      */
     protected $payable;
