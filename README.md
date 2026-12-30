@@ -1,46 +1,42 @@
-# Fawry Payment #
-Fawry Payment By reference code:
+# Fawry Payment (`paygw_fawry`)
 
-When enabled as the user select Fawry as payment method for a course, a reference code will be generated.
-The user pay the fees using myFawry app or a nearest Fawry terminals.
-Once the payment confirmed the page will be redirected to the course automatically.
-In later versions: Adding payments by credit cards and mobile wallets.
+A Moodle payment gateway for [Fawry](https://fawry.com) reference-number payments in Egyptian pounds.
 
-## Installing via uploaded ZIP file ##
+- The buyer gets a reference number and pays it at a Fawry outlet.
+- Moodle delivers the purchase once, and retries if delivery fails.
+- A scheduled task checks pending orders with Fawry.
+- Administrators get an orders report, a test mode and an optional surcharge.
 
-1. Log in to your Moodle site as an admin and go to _Site administration >
-   Plugins > Install plugins_.
-2. Upload the ZIP file with the plugin code. You should only be prompted to add
-   extra details if your plugin type is not automatically detected.
-3. Check the plugin validation report and finish the installation.
+No payment has been tried with Fawry itself. Make a small test payment before you rely on it.
 
-## Installing manually ##
+![Fawry reference number and amount](docs/images/student-reference.png)
 
-The plugin can be also installed by putting the contents of this directory to
+![Fawry order report](docs/images/admin-report.png)
 
-    {your/moodle/dirroot}/payment/gateway/fawry
+## Guides
 
-Afterwards, log in to your Moodle site as an admin and go to _Site administration >
-Notifications_ to complete the installation.
+| Guide | For |
+|---|---|
+| [Admin guide](docs/admin-guide.md) | Installing, setting up and daily care |
+| [Advanced guide](docs/advanced-guide.md) | Permissions, settings, tasks, web services, troubleshooting |
+| [User guide](docs/user-guide.md) | People who pay |
 
-Alternatively, you can run
+## Requirements
 
-    $ php admin/cli/upgrade.php
+- Moodle 4.5 to 5.2
+- A Fawry merchant account (merchant code and secure hash key)
+- Prices in EGP
 
-to complete the installation from the command line.
+## Install
 
-## License ##
+Upload the ZIP at *Site administration → Plugins → Install plugins*, or copy the folder to `payment/gateway/fawry` (`public/payment/gateway/fawry` on Moodle 5.1 or later) and visit *Site administration → Notifications*. Then add your Fawry details to a payment account, as the [admin guide](docs/admin-guide.md#set-it-up) shows.
+
+## Privacy
+
+To create a payment, the buyer's name, email address, mobile number and user id are sent to Fawry with the order details. The plugin stores its orders in Moodle and implements the Privacy API.
+
+## License
 
 2023 Mohammad Farouk <phun.for.physics@gmail.com>
 
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE.  See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with
-this program.  If not, see <https://www.gnu.org/licenses/>.
+GNU GPL version 3 or later. See [LICENSE.md](LICENSE.md).

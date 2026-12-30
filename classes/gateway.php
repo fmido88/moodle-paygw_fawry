@@ -53,6 +53,7 @@ class gateway extends \core_payment\gateway {
         $mform = $form->get_mform();
 
         $mform->addElement('advcheckbox', 'staging', get_string('staging', 'paygw_fawry'), '', ['group' => 1], [false, true]);
+        $mform->addHelpButton('staging', 'staging', 'paygw_fawry');
 
         $mform->addElement('text', 'merchantid', get_string('merchantid', 'paygw_fawry'));
         $mform->setType('merchantid', PARAM_TEXT);

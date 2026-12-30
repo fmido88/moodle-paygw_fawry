@@ -81,6 +81,7 @@ if (empty($phone)) {
 
     $mform->addElement('text', 'phone', get_string('phone', 'paygw_fawry'));
     $mform->setType('phone', PARAM_TEXT);
+    $mform->addHelpButton('phone', 'phone', 'paygw_fawry');
 
     $mform->addElement('submit', 'submit', get_string('submit'));
 
