@@ -51,16 +51,16 @@ To add a fee to every Fawry payment, set **Surcharge** at *Site administration �
 
 ![Fawry plugin settings](images/admin-settings.png)
 
-Two settings on that page, **Reference in navigation** and **Check in cron task**, have no effect. Leave them as they are.
+Tick **Report link in navigation** on the same page to add a **Fawry report** link to the main navigation for people allowed to view the report.
 
 ## Who can do what
 
 - Anyone signed in can pay, and can only open their own orders.
-- Only site administrators can open the orders report.
+- Site administrators, and roles given **View Fawry reports**, can open the orders report. It lists everyone's orders.
 
 ## Daily care
 
-Open *Site administration → Reports → Fawry order report* to see orders.
+Open *Site administration → Reports → Fawry order report* to see orders. Staff who can't open site administration use the **Fawry report** navigation link.
 
 ![Fawry order report](images/admin-report.png)
 

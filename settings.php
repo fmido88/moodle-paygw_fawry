@@ -34,12 +34,6 @@ if ($ADMIN->fulltree) {
         get_string('referenceinnav_desc', 'paygw_fawry'),
         0
     ));
-    $settings->add(new admin_setting_configcheckbox(
-        'paygw_fawry/checkcron',
-        get_string('checkcron', 'paygw_fawry'),
-        get_string('checkcron_desc', 'paygw_fawry'),
-        0
-    ));
 }
 
 if (has_capability('paygw/fawry:viewreport', context_system::instance())) {

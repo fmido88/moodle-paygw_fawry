@@ -33,11 +33,11 @@ use stdClass;
  */
 class orders extends system_report {
     /**
-     * Only site admins can see the report.
+     * The report lists all orders to anyone allowed to view Fawry reports.
      * @return bool
      */
     protected function can_view(): bool {
-        return is_siteadmin();
+        return has_capability('paygw/fawry:viewreport', $this->get_context());
     }
     /**
      * Set up the report.
@@ -78,16 +78,15 @@ class orders extends system_report {
             'order:status',
         ];
         $this->add_filters_from_entities($filters1);
-        $userfilters = $userentity->get_filters();
         $userfilters = [
             'fullname',
             'firstname',
             'lastname',
-            'username',
-            'email',
-            'phone1',
-            'phone2',
         ];
+        // Filtering by contact details would reveal them, so others get only the identity fields they may see.
+        if (is_siteadmin()) {
+            array_push($userfilters, 'username', 'email', 'phone1', 'phone2');
+        }
         $identityfilters = $userentity->get_identity_filters($this->get_context());
         foreach ($identityfilters as $filter) {
             $userfilters[] = $filter->get_name();

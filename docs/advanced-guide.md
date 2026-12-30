@@ -6,9 +6,9 @@ For administrators who need permissions, settings, technical behaviour and troub
 
 | Capability | Default | What it allows |
 |---|---|---|
-| `paygw/fawry:viewreport` (View Fawry reports) | No role | Asking Fawry for the status of another user's order through the web service. |
+| `paygw/fawry:viewreport` (View Fawry reports) | No role | Opening the orders report, which lists everyone's orders, and asking Fawry for the status of any order. A check that finds an order paid also delivers it. |
 
-The report page itself opens only for site administrators, even for users with this capability.
+Set it in a role assigned at site level. In the report, only site administrators can filter by username, email or phone; others get the identity fields their role may see.
 
 ## Settings
 
@@ -17,8 +17,7 @@ Site settings (*Site administration → Plugins → Payment gateways → Fawry*)
 | Name | Config name | Default | What it does |
 |---|---|---|---|
 | Surcharge | `paygw_fawry/surcharge` | 0 | Percentage added to the price of every Fawry payment. Change it to pass fees on to buyers. |
-| Reference in navigation | `paygw_fawry/referenceinnav` | Off | No effect. |
-| Check in cron task | `paygw_fawry/checkcron` | Off | No effect. The task below runs either way. |
+| Report link in navigation | `paygw_fawry/referenceinnav` | Off | Adds a **Fawry report** link to the main navigation for people with the capability above. Turn it on if staff who aren't administrators use the report. |
 
 Payment account settings (per account): test mode, merchant code, secure hash key. The merchant code and key are required to enable the gateway.
 
@@ -41,9 +40,9 @@ A late "new", "unpaid", "pending", "expired" or "failed" notice doesn't change a
 
 | Task | Schedule | What it does |
 |---|---|---|
-| Check pending orders (`paygw_fawry\task\check_pending`) | Every 4 hours | Orders from the last 10 days marked `pending` or `unpaid` are checked with Fawry. Paid `undelivered` ones are delivered. |
+| Check pending orders (`paygw_fawry\task\check_pending`) | Every 4 hours | Orders from the last 10 days marked `new` (with a reference number), `pending` or `unpaid` are checked with Fawry. Paid `undelivered` ones are delivered. |
 
-Orders marked `new` aren't checked by the task. Use **Check status** in the report for those. To stop the task, disable it in *Scheduled tasks*.
+To stop the task, disable it in *Scheduled tasks*.
 
 ## Notifications and events
 

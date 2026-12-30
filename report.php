@@ -26,12 +26,14 @@ require('../../../config.php');
 
 use core_reportbuilder\system_report_factory;
 
-require_admin();
+require_login(null, false);
 
 $context = context_system::instance();
+require_capability('paygw/fawry:viewreport', $context);
 $url = new moodle_url('/payment/gateway/fawry/report.php', []);
 $PAGE->set_url($url);
 $PAGE->set_context($context);
+$PAGE->set_pagelayout('report');
 
 $report = system_report_factory::create(\paygw_fawry\reportbuilder\local\systemreports\orders::class, $context);
 

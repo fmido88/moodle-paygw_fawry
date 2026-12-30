@@ -41,7 +41,12 @@ class check_pending extends \core\task\scheduled_task {
     public function execute() {
         mtrace('Fawry check pending orders task started...');
 
-        $orders = order::get_orders(time() - 10 * DAYSECS, 0, ['pending', 'unpaid', order::STATUS_UNDELIVERED]);
+        // A reference is valid for 3 days; orders older than 10 days are left alone.
+        $statuses = ['new', 'pending', 'unpaid', order::STATUS_UNDELIVERED];
+        $orders = order::get_orders(time() - 10 * DAYSECS, 0, $statuses);
+
+        // A new order without a reference number was never accepted by Fawry, so there is nothing to ask about.
+        $orders = array_filter($orders, fn($order) => $order->get_status() !== 'new' || $order->get_fawry_reference());
 
         if (empty($orders)) {
             mtrace('No pending orders found.');

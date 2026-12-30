@@ -30,23 +30,17 @@ class hook_callback {
      * @return void
      */
     public static function add_reports_to_nav(\core\hook\navigation\primary_extend $hook) {
-        global $DB, $USER;
-        $enabled = (bool)get_config('paygw_fawry', 'paygw_fawry/referenceinnav');
-        if (!$enabled) {
+        if (!get_config('paygw_fawry', 'referenceinnav')) {
             return;
         }
 
-        $view = $hook->get_primaryview();
-        $isadmin = has_capability('paygw/fawry:viewreport', \context_system::instance());
-        $hasview = clone $isadmin;
-        if (!$hasview) {
-            $hasview = $DB->record_exists('paygw_fawry_orders', ['userid' => $USER->id]);
-        }
-
-        if ($hasview) {
-            $view->add(
-                $isadmin ? get_string('fawryreport', 'paygw_fawry') : get_string('fawryreferences', 'paygw_fawry'),
+        if (has_capability('paygw/fawry:viewreport', \context_system::instance())) {
+            $hook->get_primaryview()->add(
+                get_string('fawryreport', 'paygw_fawry'),
                 new \moodle_url('/payment/gateway/fawry/report.php'),
+                \navigation_node::TYPE_CUSTOM,
+                null,
+                'paygw_fawry_report'
             );
         }
     }
