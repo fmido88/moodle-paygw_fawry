@@ -6,9 +6,11 @@ You get a **reference number** on the site, then pay it at a Fawry outlet. You p
 
 ## Get your reference number
 
-1. Choose what you want to buy, for example a paid course, and press the payment button.
-2. Choose **Fawry**, then continue.
+1. Choose what you want to buy, for example a paid course, and press **Select payment type**.
+2. Choose **Fawry**, then press **Proceed**.
 3. If you're asked, type your **Mobile phone number** and press **Submit**. Use an Egyptian mobile number of 11 digits starting with 010, 011, 012 or 015.
+   ![Asking for your mobile number](images/student-phone.png)
+
 4. Write down or photograph the **Fawry reference number** and the amount.
 
 ![Choosing Fawry when paying](images/student-gateway.png)
