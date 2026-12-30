@@ -17,6 +17,7 @@
 namespace paygw_fawry\ajax;
 
 use core_text;
+
 defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->libdir . '/externallib.php');
@@ -63,6 +64,7 @@ class api extends external_api {
         if ($userid != $USER->id) {
             throw new moodle_exception('invalid user id');
         }
+
         return [
             'status' => $order->get_status(),
         ];

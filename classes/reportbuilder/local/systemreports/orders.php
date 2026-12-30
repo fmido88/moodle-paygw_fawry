@@ -100,7 +100,7 @@ class orders extends system_report {
         ];
         $this->add_filters_from_entities($filters2);
 
-        $this->set_checkbox_toggleall(static function(stdClass $row) {
+        $this->set_checkbox_toggleall(static function (stdClass $row) {
             return [$row->id, $row->id];
         });
 

@@ -87,14 +87,16 @@ class order extends base {
             'id',
             new lang_string('order_id', 'paygw_fawry'),
             $this->get_entity_name(),
-            "{$orderalias}.id");
+            "{$orderalias}.id"
+        );
 
         $filters[] = new filter(
             text::class,
             'reference',
             new lang_string('reference', 'paygw_fawry'),
             $this->get_entity_name(),
-            "{$orderalias}.reference");
+            "{$orderalias}.reference"
+        );
 
         $filters[] = (new filter(
             select::class,
@@ -109,7 +111,8 @@ class order extends base {
             'itemid',
             new lang_string('itemid', 'paygw_fawry'),
             $this->get_entity_name(),
-            "{$orderalias}.itemid");
+            "{$orderalias}.itemid"
+        );
 
         $filters[] = (new filter(
             select::class,
@@ -132,14 +135,16 @@ class order extends base {
             'timecreated',
             new lang_string('timecreated'),
             $this->get_entity_name(),
-            "{$orderalias}.timecreated");
+            "{$orderalias}.timecreated"
+        );
 
         $filters[] = new filter(
             date::class,
             'timemodified',
             new lang_string('timemodified', 'reportbuilder'),
             $this->get_entity_name(),
-            "{$orderalias}.timemodified");
+            "{$orderalias}.timemodified"
+        );
 
         return $filters;
     }
@@ -153,108 +158,130 @@ class order extends base {
         $columns[] = (new column(
             'id',
             new lang_string('order_id', 'paygw_fawry'),
-            $this->get_entity_name()))
+            $this->get_entity_name()
+        ))
             ->set_is_sortable(true)
             ->set_type(column::TYPE_INTEGER)
             ->add_joins($this->get_joins())
             ->add_field("{$orderalias}.id");
 
-        $columns[] = (new column('itemid',
-                    new lang_string('itemid', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'itemid',
+            new lang_string('itemid', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_INTEGER)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.itemid");
 
-        $columns[] = (new column('component',
-                    new lang_string('resetcomponent'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'component',
+            new lang_string('resetcomponent'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_TEXT)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.component")
-                    ->set_callback(function($value) {
+                    ->set_callback(function ($value) {
                         return new lang_string('pluginname', $value);
                     });
 
-        $columns[] = (new column('paymentarea',
-                    new lang_string('paymentarea', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'paymentarea',
+            new lang_string('paymentarea', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_TEXT)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.paymentarea");
 
-        $columns[] = (new column('componentarea',
-                    new lang_string('component_paymentarea', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'componentarea',
+            new lang_string('component_paymentarea', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(false)
                     ->set_type(column::TYPE_TEXT)
                     ->add_joins($this->get_joins())
                     ->add_fields("{$orderalias}.component, {$orderalias}.paymentarea")
-                    ->set_callback(function($value, $row) {
+                    ->set_callback(function ($value, $row) {
                         return get_string('pluginname', $row->component) . " | " . $row->paymentarea;
                     });
 
-        $columns[] = (new column('amount',
-                    new lang_string('amount', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'amount',
+            new lang_string('amount', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(false)
                     ->set_type(column::TYPE_FLOAT)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.id")
-                    ->set_callback(function($value): string {
+                    ->set_callback(function ($value): string {
                         if ($order = self::get_order($value)) {
                             return helper::get_cost_as_string($order->get_cost(), $order->get_currency());
                         }
+
                         return '';
                     });
 
-        $columns[] = (new column('paymentid'
-                    , new lang_string('paymentid', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'paymentid',
+            new lang_string('paymentid', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_INTEGER)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.paymentid");
 
-        $columns[] = (new column('reference',
-                    new lang_string('reference', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'reference',
+            new lang_string('reference', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_INTEGER)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.reference");
 
-        $columns[] = (new column('status',
-                    new lang_string('status', 'paygw_fawry'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'status',
+            new lang_string('status', 'paygw_fawry'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_TEXT)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.status")
                     ->add_attributes(['data-purpose' => 'order-status']);
 
-        $columns[] = (new column('timecreated',
-                    new lang_string('timecreated'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'timecreated',
+            new lang_string('timecreated'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_TIMESTAMP)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.timecreated")
-                    ->set_callback(function($value, $row) {
+                    ->set_callback(function ($value, $row) {
                         return format::userdate($value, $row);
                     });
 
-        $columns[] = (new column('timemodified',
-                    new lang_string('timemodified', 'reportbuilder'),
-                    $this->get_entity_name()))
+        $columns[] = (new column(
+            'timemodified',
+            new lang_string('timemodified', 'reportbuilder'),
+            $this->get_entity_name()
+        ))
                     ->set_is_sortable(true)
                     ->set_type(column::TYPE_TIMESTAMP)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.timemodified")
-                    ->set_callback(function($value, $row) {
+                    ->set_callback(function ($value, $row) {
                         return format::userdate($value, $row);
                     });
 
@@ -274,6 +301,7 @@ class order extends base {
                 self::$orders[$id] = false;
             }
         }
+
         return self::$orders[$id];
     }
 
@@ -298,6 +326,7 @@ class order extends base {
         foreach ($records as $record) {
             $options[$record->combine] = get_string('pluginname', $record->component) . " | " . $record->paymentarea;
         }
+
         return $options;
     }
 }

@@ -35,7 +35,6 @@ function xmldb_paygw_fawry_upgrade($oldversion) {
     global $DB;
     $dbman = $DB->get_manager();
     if ($oldversion < 2023071401) {
-
         // Rename field timemodified on table paygw_fawry_orders to timemodified.
         $table = new xmldb_table('paygw_fawry_orders');
         $field = new xmldb_field('timeupdated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null, 'timecreated');
@@ -46,5 +45,6 @@ function xmldb_paygw_fawry_upgrade($oldversion) {
         // Fawry savepoint reached.
         upgrade_plugin_savepoint(true, 2023071401, 'paygw', 'fawry');
     }
+
     return true;
 }

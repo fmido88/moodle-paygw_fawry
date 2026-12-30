@@ -17,6 +17,7 @@
 namespace paygw_fawry\table;
 
 use core\output\html_writer;
+
 defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->libdir . '/tablelib.php');
@@ -138,6 +139,7 @@ class orders extends \table_sql {
         if ($this->is_downloading()) {
             return '';
         }
+
         if (in_array($row->status, ['paid', 'completed', 'success'])) {
             return $row->status;
         }
@@ -192,6 +194,7 @@ class orders extends \table_sql {
         if (empty($row->order)) {
             return '';
         }
+
         $order = $row->order;
         return $order->get_currency();
     }

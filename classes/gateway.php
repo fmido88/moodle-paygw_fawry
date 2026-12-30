@@ -75,15 +75,21 @@ class gateway extends \core_payment\gateway {
      * @param array $files
      * @param array $errors form errors (passed by reference)
      */
-    public static function validate_gateway_form(\core_payment\form\account_gateway $form,
-                                                 \stdClass $data, array $files, array &$errors): void {
+    public static function validate_gateway_form(
+        \core_payment\form\account_gateway $form,
+        \stdClass $data,
+        array $files,
+        array &$errors
+    ): void {
         if ($data->enabled) {
             if (empty($data->merchantid)) {
                 $errors['merchantid'] = get_string('required');
             }
+
             if (empty($data->hashcode)) {
                 $errors['hashcode'] = get_string('required');
             }
+
             if (!empty($errors)) {
                 $errors['enabled'] = get_string('gatewaycannotbeenabled', 'payment');
             }

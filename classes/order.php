@@ -326,10 +326,12 @@ class order {
      * @return \stdClass
      */
     public function get_gateway_config() {
-        $config = (object)helper::get_gateway_configuration($this->component,
-                                                            $this->paymentarea,
-                                                            $this->itemid,
-                                                            'fawry');
+        $config = (object)helper::get_gateway_configuration(
+            $this->component,
+            $this->paymentarea,
+            $this->itemid,
+            'fawry'
+        );
 
         return $config;
     }
@@ -350,8 +352,10 @@ class order {
         // Method only exists in 3.11+.
         if (method_exists('\core_payment\helper', 'get_success_url')) {
             $url = helper::get_success_url($this->component, $this->paymentarea, $this->itemid);
-        } else if (($this->component == 'enrol_fee' && $this->paymentarea == 'fee')
-                || ($this->component == 'enrol_wallet' && $this->paymentarea == 'enrol')) {
+        } else if (
+            ($this->component == 'enrol_fee' && $this->paymentarea == 'fee')
+                || ($this->component == 'enrol_wallet' && $this->paymentarea == 'enrol')
+        ) {
             $enrol = explode('_', $this->component, 2)[1];
             $courseid = $DB->get_field('enrol', 'courseid', ['enrol' => $enrol, 'id' => $this->itemid]);
             if (!empty($courseid)) {
@@ -409,14 +413,16 @@ class order {
         }
 
         $transaction = $DB->start_delegated_transaction();
-        $paymentid = helper::save_payment($this->get_account_id(),
-                                $this->component,
-                                $this->paymentarea,
-                                $this->itemid,
-                                $this->userid,
-                                $amount,
-                                $this->currency,
-                                'fawry');
+        $paymentid = helper::save_payment(
+            $this->get_account_id(),
+            $this->component,
+            $this->paymentarea,
+            $this->itemid,
+            $this->userid,
+            $amount,
+            $this->currency,
+            'fawry'
+        );
 
         $this->update_status(self::STATUS_UNDELIVERED, false);
         $this->set_paymentid($paymentid);
@@ -431,11 +437,13 @@ class order {
         global $DB;
         $transaction = $DB->start_delegated_transaction();
         try {
-            helper::deliver_order($this->component,
-                                  $this->paymentarea,
-                                  $this->itemid,
-                                  $this->paymentid,
-                                  $this->userid);
+            helper::deliver_order(
+                $this->component,
+                $this->paymentarea,
+                $this->itemid,
+                $this->paymentid,
+                $this->userid
+            );
             $this->update_status('success');
             $transaction->allow_commit();
         } catch (\Throwable $e) {
@@ -560,4 +568,3 @@ class order {
         return $orders;
     }
 }
-

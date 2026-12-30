@@ -46,7 +46,8 @@ echo $OUTPUT->heading($title);
 echo html_writer::start_div('', ['data-region' => 'fawry-report-wrapper']);
 echo $report->output();
 
-echo html_writer::tag('button',
+echo html_writer::tag(
+    'button',
     get_string('check_all_status', 'paygw_fawry'),
     ['id' => 'paygw-fawry-check-all-status', 'class' => 'btn btn-secondary mb-3', 'data-action' => 'check-status-bulk']
 );

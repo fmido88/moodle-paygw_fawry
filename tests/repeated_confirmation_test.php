@@ -150,6 +150,7 @@ final class repeated_confirmation_test extends \advanced_testcase {
                 $this->assertFalse($DB->is_transaction_started());
             }
         }
+
         $this->assertEquals(1, $DB->count_records('payments', ['gateway' => 'fawry']));
         $this->assertEquals('undelivered', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
         $this->assertEquals(0, $DB->count_records('user_enrolments', ['enrolid' => $instance->id]));

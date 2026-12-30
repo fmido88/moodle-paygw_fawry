@@ -150,9 +150,10 @@ class reference extends requester {
         $data = $this->format_data();
         $response = $this->request($data, $url);
 
-        if (!empty($response) && $response->statusCode == 200
-            && in_array(strtolower($response->orderStatus), ['paid', 'unpaid', 'new'])) {
-
+        if (
+            !empty($response) && $response->statusCode == 200
+            && in_array(strtolower($response->orderStatus), ['paid', 'unpaid', 'new'])
+        ) {
             // ...referenceNumber (if exist) + merchantRefNum + paymentAmount (in two decimal places format 10.00)
             // + orderAmount (in two decimal places format 10.00) + orderStatus + paymentMethod
             // + fawryFees (if exist) (in two decimal places format 10.00))
@@ -251,7 +252,6 @@ class reference extends requester {
             }
 
             if (!empty($response->orderStatus)) {
-
                 $status = $response->orderStatus;
 
                 $status = core_text::strtolower($status);

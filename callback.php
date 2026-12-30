@@ -75,7 +75,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $$key = clean_param($$key, $type);
         }
     }
-
 } else {
     die('METHOD "' . $_SERVER['REQUEST_METHOD'] . '" NOT ALLOWED');
 }

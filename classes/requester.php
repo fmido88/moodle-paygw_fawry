@@ -64,7 +64,7 @@ class requester {
 
         $method = strtolower($method);
 
-        $curl = new \curl;
+        $curl = new \curl();
         $curl->setopt([
             'RETURNTRANSFER' => true,
             'MAXREDIRS'      => 10,
@@ -95,6 +95,7 @@ class requester {
             debugging($rawresponse);
             return $response;
         }
+
         return $response;
     }
 }

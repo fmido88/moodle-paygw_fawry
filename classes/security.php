@@ -58,7 +58,7 @@ class security {
         $string .= $paymentmethod;
         $string .= self::format_amount($this->order->get_cost());
         $string .= $config->hashcode;
-        return hash('sha256' , $string);
+        return hash('sha256', $string);
     }
     /**
      * Make status signature.
@@ -69,7 +69,7 @@ class security {
         $string = $config->merchantid;
         $string .= $this->order->get_id();
         $string .= $config->hashcode;
-        return hash('sha256' , $string);
+        return hash('sha256', $string);
     }
 
     /**
@@ -81,8 +81,10 @@ class security {
     public function verify_signature($signature, $strings) {
         $str = '';
         foreach ($strings as $key => $string) {
-            if (stripos('amount', $key) !== false
-               || stripos('fees', $key) !== false) {
+            if (
+                stripos('amount', $key) !== false
+                || stripos('fees', $key) !== false
+            ) {
                 $string = self::format_amount($string);
             }
             $str .= $string;
@@ -98,6 +100,6 @@ class security {
     public function verify_signature_string($signature, $str) {
         $config = $this->order->get_gateway_config();
         $string = $str . $config->hashcode;
-        return hash_equals(hash('sha256' , $string), (string)$signature);
+        return hash_equals(hash('sha256', $string), (string)$signature);
     }
 }

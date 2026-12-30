@@ -34,17 +34,17 @@ if (!empty($orderid)) {
     if ($order->get_userid() != $USER->id) {
         throw new moodle_exception('invaliduserid');
     }
+
     if ($order->get_status() == 'success') {
         $url = $order->get_redirect_url();
         redirect($url, get_string('payment_completed', 'paygw_fawry'), null, 'success');
     }
+
     $component = $order->get_component();
     $paymentarea = $order->get_paymentarea();
     $itemid = $order->get_itemid();
     $requester = new paygw_fawry\reference($order, $description);
-
 } else {
-
     $component   = required_param('component', PARAM_COMPONENT);
     $paymentarea = required_param('paymentarea', PARAM_AREA);
     $itemid      = required_param('itemid', PARAM_INT);
@@ -104,7 +104,7 @@ $refcode = $requester->request_reference();
 
 echo $OUTPUT->header();
 
-$templatedata = new stdClass;
+$templatedata = new stdClass();
 if (is_object($refcode)) {
     $templatedata->reference = $refcode->reference;
     $templatedata->deadtime = $refcode->deadtime;
@@ -116,7 +116,6 @@ if (is_object($refcode)) {
         'url'     => $order->get_redirect_url()->out(false),
     ];
     $PAGE->requires->js_call_amd('paygw_fawry/check_status', 'init', $jsparams);
-
 } else if (is_string($refcode)) {
     $templatedata->error = $refcode;
     $templatedata->success = false;
