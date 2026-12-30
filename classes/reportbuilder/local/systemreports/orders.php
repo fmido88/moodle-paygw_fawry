@@ -32,9 +32,16 @@ use stdClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class orders extends system_report {
+    /**
+     * Only site admins can see the report.
+     * @return bool
+     */
     protected function can_view(): bool {
         return is_siteadmin();
     }
+    /**
+     * Set up the report.
+     */
     protected function initialise(): void {
         $orderentity = new order();
         $orderalias = $orderentity->get_table_alias(\paygw_fawry\order::TABLENAME);

@@ -39,25 +39,9 @@ class check_pending extends \core\task\scheduled_task {
      * Execute the task
      */
     public function execute() {
-        global $DB;
         mtrace('Fawry check pending orders task started...');
 
         $orders = order::get_orders(time() - 10 * DAYSECS, 0, ['pending', 'unpaid', order::STATUS_UNDELIVERED]);
-        // Todo: remove glitched orders fix later.
-        // [$in, $params] = $DB->get_in_or_equal(['paid', 'completed', 'success', 'new'], SQL_PARAMS_NAMED);
-        // $glitched = $DB->get_records_select('paygw_fawry_orders', "status $in AND reference IS NULL", $params, '', 'id');
-
-        // foreach ($glitched as $record) {
-        //     if (isset($orders[$record->id])) {
-        //         continue;
-        //     }
-        //     try {
-        //         $orders[$record->id] = new order($record->id);
-        //     } catch (\Throwable $e) {
-        //         mtrace("Error loading glitched order ID {$record->id}: " . $e->getMessage());
-        //         continue;
-        //     }
-        // }
 
         if (empty($orders)) {
             mtrace('No pending orders found.');

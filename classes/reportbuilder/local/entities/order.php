@@ -38,13 +38,28 @@ use lang_string;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class order extends base {
+    /**
+     * @var array Orders already loaded, by id.
+     */
     public static array $orders = [];
+    /**
+     * The title of the entity.
+     * @return lang_string
+     */
     public function get_default_entity_title(): lang_string {
         return new lang_string('order', 'paygw_fawry');
     }
+    /**
+     * The tables used by the entity.
+     * @return array
+     */
     protected function get_default_tables(): array {
         return [\paygw_fawry\order::TABLENAME];
     }
+    /**
+     * Add the columns and filters.
+     * @return self
+     */
     public function initialise(): self {
         $columns = $this->get_all_columns();
         foreach ($columns as $column) {
@@ -59,6 +74,10 @@ class order extends base {
         return $this;
     }
 
+    /**
+     * All filters of the entity.
+     * @return array
+     */
     public function get_all_filters(): array {
         $filters = [];
         $orderalias = $this->get_table_alias(\paygw_fawry\order::TABLENAME);
@@ -124,6 +143,10 @@ class order extends base {
 
         return $filters;
     }
+    /**
+     * All columns of the entity.
+     * @return array
+     */
     public function get_all_columns(): array {
         $columns = [];
         $orderalias = $this->get_table_alias(\paygw_fawry\order::TABLENAME);
@@ -238,6 +261,11 @@ class order extends base {
         return $columns;
     }
 
+    /**
+     * Load an order once.
+     * @param int $id
+     * @return \paygw_fawry\order|false
+     */
     public static function get_order(int $id): \paygw_fawry\order|false {
         if (!isset(self::$orders[$id])) {
             try {
@@ -249,11 +277,19 @@ class order extends base {
         return self::$orders[$id];
     }
 
+    /**
+     * Statuses found in the orders table.
+     * @return array
+     */
     public static function get_status_options(): array {
         global $DB;
         return $DB->get_records_menu(\paygw_fawry\order::TABLENAME, [], 'status', 'DISTINCT(status) as stat, status');
     }
 
+    /**
+     * Components and payment areas found in the orders table.
+     * @return array
+     */
     public static function get_components_options(): array {
         global $DB;
         $fields = "DISTINCT(CONCAT(component, '-', paymentarea)) as combine, component, paymentarea";

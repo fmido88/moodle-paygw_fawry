@@ -488,7 +488,8 @@ class order {
             'timetocheck'  => time() - DAYSECS,
         ];
         $select = "itemid = :itemid AND component = :component AND paymentarea = :paymentarea";
-        $select .= " AND userid = :userid AND (status = :status OR status = :status2 OR status = :status3 OR status = :status4) AND timecreated >= :timetocheck";
+        $select .= " AND userid = :userid AND timecreated >= :timetocheck";
+        $select .= " AND (status = :status OR status = :status2 OR status = :status3 OR status = :status4)";
         $records = $DB->get_records_select(self::TABLENAME, $select, $data, 'timecreated DESC', 'id', 0, 1);
         if (!empty($records)) {
             return new order(reset($records)->id);

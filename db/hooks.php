@@ -28,6 +28,6 @@ $callbacks = [];
 if (!during_initial_install() && class_exists('paygw_fawry\hook_callback')) {
     $callbacks[] = [
         'hook' => core\hook\navigation\primary_extend::class,
-        'callback' => [paygw_fawry\hook_callback::class, 'add_reports_to_nav']
+        'callback' => [paygw_fawry\hook_callback::class, 'add_reports_to_nav'],
     ];
 }

@@ -26,7 +26,7 @@ use paygw_fawry\order;
 use paygw_fawry\security;
 
 // Does not require login in server side transaction process callback.
-require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../../../config.php'); // phpcs:ignore moodle.Files.RequireLogin.Missing
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $postdata = file_get_contents('php://input');
@@ -93,18 +93,8 @@ if (!$secure->verify_signature_string($signature, $string)) {
 
 $status = strtolower($status);
 if ($status == 'paid') {
-    $reference = new paygw_fawry\reference($order);
-    // For more confirmation request the status from Fawry.
-    // Five tries to avoid requests errors.
-    // for ($i = 5; $i > 0; $i--) {
-        // $response = $reference->request_status();
-        // if (strtolower($response['status']) == 'paid') {
-            $order->payment_complete(false, $orderamount ?: $payamount);
-            die ("Order completed");
-        // }
-    // }
-
-    // die("The status is not match from the requested one");
+    $order->payment_complete(false, $orderamount ?: $payamount);
+    die("Order completed");
 }
 
 if ($status == 'new') {

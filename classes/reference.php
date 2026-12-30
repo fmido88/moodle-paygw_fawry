@@ -39,6 +39,11 @@ class reference extends requester {
      */
     public $description;
 
+    /**
+     * Add to the description sent to Fawry, or replace it.
+     * @param string $newdescription
+     * @param bool $append
+     */
     public function change_description($newdescription, $append = true) {
         $new = trim(format_string($newdescription));
         if (empty($new)) {

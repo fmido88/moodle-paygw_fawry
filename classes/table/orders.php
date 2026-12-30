@@ -68,6 +68,11 @@ class orders extends \table_sql {
         $this->set_our_sql();
     }
 
+    /**
+     * Full name of the user of the order.
+     * @param object $row
+     * @return string
+     */
     public function col_fullname($row) {
         $newrow = clone $row;
         $newrow->id = $row->userid;
@@ -152,6 +157,11 @@ class orders extends \table_sql {
         return $button . $statusholder;
     }
 
+    /**
+     * Status.
+     * @param object $row
+     * @return string
+     */
     public function col_status($row) {
         if ($this->is_downloading()) {
             return $row->status;
@@ -169,9 +179,6 @@ class orders extends \table_sql {
             return '';
         }
 
-        /**
-         * @var \paygw_fawry\order
-         */
         $order = $row->order;
         return format_float($order->get_cost(), 2);
     }
@@ -185,13 +192,15 @@ class orders extends \table_sql {
         if (empty($row->order)) {
             return '';
         }
-        /**
-         * @var \paygw_fawry\order
-         */
         $order = $row->order;
         return $order->get_currency();
     }
 
+    /**
+     * Payment area and component.
+     * @param object $row
+     * @return string
+     */
     public function col_areacomponent($row) {
         return $row->paymentarea . " | " . $row->component;
     }
