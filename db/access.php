@@ -15,8 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Add description here *
- * @package    paygw_paymob
+ * Capabilities of the Fawry gateway.
+ * @package    paygw_fawry
  * @copyright  Mohammad Farouk <fmido88@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
