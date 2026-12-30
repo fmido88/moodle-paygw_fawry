@@ -86,12 +86,30 @@ final class task_and_report_test extends \advanced_testcase {
     }
 
     /**
-     * Orders without a reference, or older than 10 days, are not asked about.
+     * An order whose reference was never received is found by its id and delivered.
+     */
+    public function test_task_checks_order_without_reference(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $orderid = $this->create_order(null, 3 * DAYSECS);
+        \curl::mock_response(json_encode(['statusCode' => 200, 'orderStatus' => 'PAID', 'orderAmount' => 100,
+            'fawryRefNumber' => 123458]));
+
+        $this->expectOutputRegex('/Checked order ID ' . $orderid . '/');
+        (new task\check_pending())->execute();
+
+        $this->assertEquals('success', $DB->get_field('paygw_fawry_orders', 'status', ['id' => $orderid]));
+        $this->assertEquals(123458, $DB->get_field('paygw_fawry_orders', 'reference', ['id' => $orderid]));
+    }
+
+    /**
+     * Old orders are not asked about: after 4 days without a reference, after 10 days with one.
      */
     public function test_task_skips_orders(): void {
         global $DB;
         $this->resetAfterTest();
-        $ids = [$this->create_order(null), $this->create_order(123457, 11 * DAYSECS)];
+        $ids = [$this->create_order(null, 5 * DAYSECS), $this->create_order(123457, 11 * DAYSECS)];
 
         $this->expectOutputRegex('/No pending orders found/');
         (new task\check_pending())->execute();

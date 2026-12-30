@@ -81,6 +81,10 @@ class order {
      */
     protected $reference;
     /**
+     * @var int
+     */
+    protected $timecreated;
+    /**
      * @var payable
      */
     protected $payable;
@@ -312,6 +316,14 @@ class order {
      */
     public function get_itemid() {
         return $this->itemid;
+    }
+
+    /**
+     * Return when the order was created.
+     * @return int
+     */
+    public function get_timecreated() {
+        return $this->timecreated;
     }
 
     /**

@@ -45,8 +45,10 @@ class check_pending extends \core\task\scheduled_task {
         $statuses = ['new', 'pending', 'unpaid', order::STATUS_UNDELIVERED];
         $orders = order::get_orders(time() - 10 * DAYSECS, 0, $statuses);
 
-        // A new order without a reference number was never accepted by Fawry, so there is nothing to ask about.
-        $orders = array_filter($orders, fn($order) => $order->get_status() !== 'new' || $order->get_fawry_reference());
+        // Without a reference number, Fawry may still have accepted a request whose answer was lost.
+        // It is found by the order id, but only for 4 days, as most such orders were never accepted.
+        $orders = array_filter($orders, fn($order) => $order->get_status() !== 'new' || $order->get_fawry_reference()
+            || $order->get_timecreated() >= time() - 4 * DAYSECS);
 
         if (empty($orders)) {
             mtrace('No pending orders found.');

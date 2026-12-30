@@ -40,7 +40,7 @@ A late "new", "unpaid", "pending", "expired" or "failed" notice doesn't change a
 
 | Task | Schedule | What it does |
 |---|---|---|
-| Check pending orders (`paygw_fawry\task\check_pending`) | Every 4 hours | Orders from the last 10 days marked `new` (with a reference number), `pending` or `unpaid` are checked with Fawry. Paid `undelivered` ones are delivered. |
+| Check pending orders (`paygw_fawry\task\check_pending`) | Every 4 hours | Orders from the last 10 days marked `new`, `pending` or `unpaid` are checked with Fawry (a `new` order with no reference number only for 4 days). Paid `undelivered` ones are delivered. |
 
 To stop the task, disable it in *Scheduled tasks*.
 
