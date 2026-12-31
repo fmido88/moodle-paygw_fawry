@@ -32,7 +32,8 @@ const Selectors = {
     reportWrapper: '[data-region="fawry-report-wrapper"]',
     checkbox: 'input[type="checkbox"][data-togglegroup="report-select-all"][data-toggle="slave"]',
     masterCheckbox: 'input[type="checkbox"][data-togglegroup="report-select-all"][data-toggle="master"]',
-    checkedRows: '[data-togglegroup="report-select-all"][data-toggle="slave"]:checked',
+    checkedRows: '[data-togglegroup="report-select-all"][data-toggle="target"]:checked, '
+        + '[data-togglegroup="report-select-all"][data-toggle="slave"]:checked',
 };
 
 /**
@@ -119,8 +120,8 @@ async function instanceCheckForIds(orderIds) {
  * Register the instance check button in the reports table.
  */
 async function registerInstanceCheckButton() {
-    let button = $('button[data-action="check-status"], a[data-action="check-status"]');
-    button.on('click', async function(e) {
+    const buttons = 'button[data-action="check-status"], a[data-action="check-status"]';
+    $(document).on('click', buttons, async function(e) {
         e.preventDefault();
         e.stopPropagation();
         let $this = $(this); // Save reference to button

@@ -13,11 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 import $ from 'jquery';
-import prefetchString from 'core/prefetch';
 // eslint-disable-next-line camelcase
 import {get_string} from 'core/str';
 
-prefetchString('paygw_fawry', 'copylink');
 /**
  * TODO describe module callback
  *
