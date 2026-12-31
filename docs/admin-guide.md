@@ -65,7 +65,7 @@ Open *Site administration → Reports → Fawry order report* to see orders. Sta
 ![Fawry order report](images/admin-report.png)
 
 - You can filter and download the list.
-- **Check status** on a row asks Fawry about that order. To check several, tick them and press **Check status of selected**. If Fawry says an order is paid, Moodle delivers it.
+- To ask Fawry about one order, open the menu (the three dots) at the end of its row and choose **Check status**. To check several, tick them and press **Check status of selected**. If Fawry says an order is paid, Moodle delivers it.
 - The **Amount** column shows what the item costs today with the surcharge, not necessarily what was paid.
 
 | Status | Meaning |
