@@ -29,6 +29,7 @@ $string['amount'] = 'المبلغ';
 $string['callback'] = 'رابط الإشعارات (Callback URL)';
 $string['callback_help'] = 'ترسل فوري إشعارات الدفع إلى هذا العنوان. انسخه إلى حساب التاجر في فوري. ترسله الإضافة أيضًا مع كل طلب دفع.';
 $string['check_all_status'] = 'فحص حالة المحدد';
+$string['check_failed'] = 'تعذّر التحقق من الدفع لدى فوري. حاول مرة أخرى بعد بضع دقائق.';
 $string['check_status'] = 'فحص الحالة';
 $string['checkpendingtask'] = 'فحص الطلبات المعلقة';
 $string['checkstatus'] = 'فحص الحالة';

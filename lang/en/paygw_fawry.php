@@ -29,6 +29,7 @@ $string['amount'] = 'Amount';
 $string['callback'] = 'Callback URL';
 $string['callback_help'] = 'Fawry sends payment notices to this address. Copy it into your Fawry merchant account. The plugin also sends it with each payment request.';
 $string['check_all_status'] = 'Check status of selected';
+$string['check_failed'] = 'The payment could not be checked with Fawry. Try again in a few minutes.';
 $string['check_status'] = 'Check status';
 $string['checkpendingtask'] = 'Check pending orders';
 $string['checkstatus'] = 'Check status';

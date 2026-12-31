@@ -168,7 +168,14 @@ async function registerNormalCheckButton(orderid) {
         if (orderid) {
             clearTimeout(disabledTimeout);
             $this.attr('disabled', true);
-            await instantCheck(orderid);
+            let failed = true;
+            try {
+                const checked = await instantCheck(orderid);
+                failed = checked[orderid].status === 'error';
+            } catch (error) {
+                // The request did not reach the site: show the same message.
+            }
+            $('[data-purpose="check-error"]').toggleClass('d-none', !failed);
             let response = await checkStatus(orderid);
             if (response.status === 'success') {
                 window.location.href = successUrl;

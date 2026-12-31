@@ -44,6 +44,9 @@
             {{/deadtime}}
             <p>{{# str }} reference_process_help, paygw_fawry {{/ str }}</p>
             <div data-purpose="status"></div>
+            <div data-purpose="check-error" class="alert alert-warning d-none" role="alert">
+                {{#str}}check_failed, paygw_fawry{{/str}}
+            </div>
             <button data-action="check-status" class="btn btn-info">
                 {{#str}}checkstatus, paygw_fawry{{/str}}
             </button>
