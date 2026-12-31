@@ -30,9 +30,9 @@ To install by hand instead, copy the folder to `payment/gateway/fawry` (on Moodl
 
 ## Set it up
 
-1. Go to *Site administration → Plugins → Payment gateways → Manage payment gateways* and check that **Fawry** is enabled.
+1. Go to *Site administration → Plugins → Payment gateways → Manage payment gateways* and check that **Fawry Payment** is enabled.
 2. Go to *Site administration → General → Payments → Payment accounts*. Create an account, or open one you have.
-3. Beside the account, choose **Fawry**, then fill in:
+3. Beside the account, choose **Fawry Payment**, then fill in:
 
    | Field | What to enter |
    |---|---|
@@ -47,7 +47,7 @@ To install by hand instead, copy the folder to `payment/gateway/fawry` (on Moodl
 
 ![Fawry settings of a payment account](images/admin-payment-account.png)
 
-To add a fee to every Fawry payment, set **Surcharge** at *Site administration → Plugins → Payment gateways → Fawry*. It's a percentage added to the price.
+To add a fee to every Fawry payment, set **Surcharge (percentage)** at *Site administration → Plugins → Payment gateways → Fawry Payment*. It's a percentage added to the price.
 
 ![Fawry plugin settings](images/admin-settings.png)
 

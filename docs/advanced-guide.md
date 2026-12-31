@@ -12,11 +12,11 @@ Set it in a role assigned at site level. In the report, only site administrators
 
 ## Settings
 
-Site settings (*Site administration → Plugins → Payment gateways → Fawry*):
+Site settings (*Site administration → Plugins → Payment gateways → Fawry Payment*):
 
 | Name | Config name | Default | What it does |
 |---|---|---|---|
-| Surcharge | `paygw_fawry/surcharge` | 0 | Percentage added to the price of every Fawry payment. Change it to pass fees on to buyers. |
+| Surcharge (percentage) | `paygw_fawry/surcharge` | 0 | Percentage added to the price of every Fawry payment. Change it to pass fees on to buyers. |
 | Report link in navigation | `paygw_fawry/referenceinnav` | Off | Adds a **Fawry report** link to the main navigation for people with the capability above. Turn it on if staff who aren't administrators use the report. |
 
 Payment account settings (per account): test mode, merchant code, secure hash key. The merchant code and key are required to enable the gateway.
