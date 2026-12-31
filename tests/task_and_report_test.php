@@ -43,6 +43,8 @@ final class task_and_report_test extends \advanced_testcase {
         require_once($CFG->libdir . '/filelib.php');
 
         $this->redirectMessages();
+        // The gateway configuration is only read for an enabled gateway.
+        \core\plugininfo\paygw::enable_plugin('fawry', 1);
         $user = $this->getDataGenerator()->create_user();
         $account = $this->getDataGenerator()->get_plugin_generator('core_payment')
             ->create_payment_account(['gateways' => 'fawry']);
