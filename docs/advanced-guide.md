@@ -73,6 +73,7 @@ The mobile number comes from, in order: the number typed on the payment page, th
 | **Enter an Egyptian mobile number to get your reference number.** | No valid number was found. It must be 11 digits starting with 010, 011, 012 or 015. |
 | **Error while trying to request reference code**, with a message below | Fawry refused the request; the message is Fawry's. Check the merchant code, key and test mode. |
 | **Error while trying to request reference code**, **Unknown error** | No usable answer from Fawry within 30 seconds. Try again later, and check that your server can reach Fawry. |
+| **The payment could not be checked with Fawry. Try again in a few minutes.** | The buyer pressed **Check status** and Fawry refused the request or didn't answer. **Check status** in the report shows Fawry's own message. Check the merchant code, key and test mode. |
 | Paid orders stay `pending` | Fawry's notices aren't arriving. Check the callback URL in Fawry and that your site is reachable, then use **Check status**. |
 | `SIGNATURE NOT MATCH` in Fawry's notice log | The secure hash key on the payment account differs from Fawry's. |
 | An order stays `undelivered` | Delivery keeps failing, for example the enrolment method or course was deleted. Run the task by hand to see the error, fix it, and run it again. |

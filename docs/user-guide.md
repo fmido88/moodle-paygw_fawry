@@ -34,5 +34,6 @@ A reference number is valid for 3 days.
 ## If something goes wrong
 
 - **You closed the page before writing the number down.** Start the payment again. Within 24 hours you get the same number for the same item.
+- **You see "The payment could not be checked with Fawry."** Try again in a few minutes. If you have paid, keep your receipt and don't pay again.
 - **You paid but don't have access.** Wait a few hours. If it's still missing, send the site staff your reference number and receipt. Don't pay again.
 - **You want your money back.** Ask the site staff.
