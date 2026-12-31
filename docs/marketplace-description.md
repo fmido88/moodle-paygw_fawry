@@ -1,6 +1,6 @@
 # Marketplace listing text
 
-Text for the Moodle Marketplace listing of `paygw_fawry`, matching release 1.2.5. On 30 December 2026 the listing showed 1.2.0 while 1.2.5 was being tested, so paste this in once 1.2.5 is listed. The Marketplace has no API for listing text (its API only uploads new versions), so paste it in by hand.
+Text for the Moodle Marketplace listing of `paygw_fawry`, matching version 1.3.0, which is not released yet. Paste it in once 1.3.0 is listed. The Marketplace has no API for listing text (its API only uploads new versions), so paste it in by hand.
 
 ## Short description
 
@@ -12,9 +12,9 @@ Fawry Payment adds Fawry to Moodle's payment gateways, for paid enrolment and an
 
 **How buyers pay.** Choose Fawry, get a reference number that is valid for 3 days, and pay it at a Fawry outlet.
 
-**What happens next.** Fawry notifies your site and Moodle delivers the purchase once. If delivery fails, it is retried. A scheduled task also checks pending orders with Fawry.
+**What happens next.** Fawry notifies your site and Moodle delivers the purchase once. If delivery fails, it is retried. A scheduled task also checks orders with Fawry, so a lost notice does not lose a payment.
 
-**For administrators.** A separate merchant code and key for each payment account, a test mode, an optional surcharge, and an orders report with filters, download and status checks.
+**For administrators.** A separate merchant code and key for each payment account, a test mode, an optional surcharge, and an orders report with filters, download and status checks, which you can also give to other staff through a permission.
 
 **Requirements:** Moodle 4.5 or later and a Fawry merchant account.
 

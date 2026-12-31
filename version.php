@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'paygw_fawry';
-$plugin->release = '1.2.5';
-$plugin->version = 2026122900;
+$plugin->release = '1.3.0';
+$plugin->version = 2026123100;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 502];
 $plugin->maturity = MATURITY_STABLE;

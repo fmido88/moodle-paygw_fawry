@@ -46,5 +46,12 @@ function xmldb_paygw_fawry_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2023071401, 'paygw', 'fawry');
     }
 
+    if ($oldversion < 2026123100) {
+        // The "check in cron task" setting was never used and is removed.
+        unset_config('checkcron', 'paygw_fawry');
+
+        upgrade_plugin_savepoint(true, 2026123100, 'paygw', 'fawry');
+    }
+
     return true;
 }

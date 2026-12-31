@@ -80,3 +80,5 @@ The mobile number comes from, in order: the number typed on the payment page, th
 ## Upgrading
 
 Back up, install the new version the same way, and run the upgrade. From 1.2.0, note that Moodle 4.5 or later is now required. Orders whose delivery already failed before 1.2.5 aren't repaired automatically.
+
+From 1.2.5: the unused **Check in cron task** setting is removed, and roles that have **View Fawry reports** can now open the report. Check who has that permission.
