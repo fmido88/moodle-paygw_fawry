@@ -151,6 +151,16 @@ final class task_and_report_test extends \advanced_testcase {
     }
 
     /**
+     * The report names a plugin that was paid for even after it is uninstalled.
+     */
+    public function test_component_name(): void {
+        $entity = \paygw_fawry\reportbuilder\local\entities\order::class;
+        $this->assertSame(get_string('pluginname', 'enrol_fee'), $entity::component_name('enrol_fee'));
+        $this->assertSame('enrol_gone', $entity::component_name('enrol_gone'));
+        $this->assertDebuggingNotCalled();
+    }
+
+    /**
      * The navigation link needs the setting and the capability.
      */
     public function test_navigation_link(): void {

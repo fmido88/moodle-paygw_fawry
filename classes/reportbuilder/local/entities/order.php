@@ -184,8 +184,8 @@ class order extends base {
                     ->set_type(column::TYPE_TEXT)
                     ->add_joins($this->get_joins())
                     ->add_field("{$orderalias}.component")
-                    ->set_callback(function ($value) {
-                        return new lang_string('pluginname', $value);
+                    ->set_callback(function ($value): string {
+                        return self::component_name((string)$value);
                     });
 
         $columns[] = (new column(
@@ -208,7 +208,7 @@ class order extends base {
                     ->add_joins($this->get_joins())
                     ->add_fields("{$orderalias}.component, {$orderalias}.paymentarea")
                     ->set_callback(function ($value, $row) {
-                        return get_string('pluginname', $row->component) . " | " . $row->paymentarea;
+                        return self::component_name((string)$row->component) . " | " . $row->paymentarea;
                     });
 
         $columns[] = (new column(
@@ -289,6 +289,19 @@ class order extends base {
     }
 
     /**
+     * Name of the plugin that was paid for, or its component name if it is no longer installed.
+     * @param string $component
+     * @return string
+     */
+    public static function component_name(string $component): string {
+        if (get_string_manager()->string_exists('pluginname', $component)) {
+            return get_string('pluginname', $component);
+        }
+
+        return s($component);
+    }
+
+    /**
      * Load an order once.
      * @param int $id
      * @return \paygw_fawry\order|false
@@ -324,7 +337,7 @@ class order extends base {
         $records = $DB->get_records(\paygw_fawry\order::TABLENAME, null, '', $fields);
         $options = [];
         foreach ($records as $record) {
-            $options[$record->combine] = get_string('pluginname', $record->component) . " | " . $record->paymentarea;
+            $options[$record->combine] = self::component_name($record->component) . " | " . $record->paymentarea;
         }
 
         return $options;
